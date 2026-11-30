@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melina Manolas, MD, MPH | Endocrinologist &amp; Health Educator</title>
+  <meta name="description" content="Official website for Dr. Melina Manolas, MD, MPH — Board-certified endocrinologist, assistant professor in NYC, and liver/MASLD health educator." />
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F6F2EA',
+              200: '#EAE3D5',
+            },
+            sage: {
+              50: '#F1F6F3',
+              100: '#DFECE4',
+              200: '#BDD5C7',
+              600: '#356852',
+              700: '#285240',
+              800: '#1F4133',
+              900: '#152E24',
+            },
+            ink: {
+              900: '#18201D',
+              700: '#3C4A44',
+              500: '#64746D',
+            }
+          },
+          boxShadow: {
+            soft: '0 12px 32px -12px rgba(21, 46, 36, 0.10)',
+            card: '0 4px 18px -4px rgba(24, 32, 29, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #18201D;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+    .active-pillar-card {
+      border-color: #356852 !important;
+      background-color: #F1F6F3 !important;
+      box-shadow: 0 12px 28px -12px rgba(53, 104, 82, 0.22);
+    }
+    .active-filter-btn {
+      background-color: #356852;
+      color: #FFFFFF;
+      border-color: #356852;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900 overflow-x-hidden">
+
+  <!-- Toast Notification Banner (Never uses alert()) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-300 opacity-0 translate-y-3">
+    <div class="bg-sage-900 text-white px-4 py-3 rounded-2xl shadow-lg border border-sage-700 flex items-center gap-2.5 max-w-sm">
+      <svg class="w-4 h-4 text-sage-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-text" class="text-xs sm:text-sm font-medium leading-snug"></span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 sm:h-20 py-3">
+        <!-- Brand Identity -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-sage-600 text-white flex items-center justify-center font-editorial font-bold text-base group-hover:bg-sage-700 transition">
+            MM
+          </div>
+          <div>
+            <span class="block font-semibold text-sm sm:text-base text-ink-900 leading-tight">
+              Melina Manolas, MD, MPH
+            </span>
+            <span class="block text-xs text-sage-700 font-medium">
+              @melina.in.medicine • NYC
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-700">
+          <a href="#focus" class="hover:text-sage-700 transition">Clinical Focus</a>
+          <a href="#outreach" class="hover:text-sage-700 transition">Bilingual &amp; Media</a>
+          <a href="#qa" class="hover:text-sage-700 transition">Myth-Busting Q&amp;A</a>
+          <a href="#inquiries" class="px-4 py-2.5 rounded-full bg-sage-600 text-white hover:bg-sage-700 transition shadow-xs">
+            Speaking &amp; Media
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-cream-200 bg-white text-ink-900 hover:bg-cream-100 transition">
+          <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-5 space-y-1.5">
+      <a href="#focus" class="drawer-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-900 hover:bg-sage-50">Clinical Focus</a>
+      <a href="#outreach" class="drawer-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-900 hover:bg-sage-50">Bilingual &amp; Media</a>
+      <a href="#qa" class="drawer-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-900 hover:bg-sage-50">Myth-Busting Q&amp;A</a>
+      <a href="#inquiries" class="drawer-link block px-4 py-3 rounded-xl text-sm font-semibold text-center bg-sage-600 text-white hover:bg-sage-700 mt-2">
+        Speaking &amp; Media Inquiries
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-50 border border-sage-200 text-sage-800 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+            <span>Board-Certified Endocrinologist</span>
+            <span class="text-sage-200">•</span>
+            <span>Assistant Professor in NYC</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-ink-900 leading-[1.12] tracking-tight">
+            Clear endocrine &amp; <span class="italic text-sage-700">liver health</span> education rooted in science.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-2xl">
+            I’m <strong>Melina Manolas, MD, MPH</strong>—a New York City endocrinologist, assistant professor, and liver/MASLD health communicator translating clinical medicine and public health into accessible guidance in English and Spanish.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a href="#inquiries" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sage-600 text-white font-semibold text-sm sm:text-base hover:bg-sage-700 transition shadow-soft">
+              <span>Request Speaking or Media</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#qa" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-ink-900 font-semibold text-sm sm:text-base border border-cream-200 hover:border-sage-200 hover:bg-sage-50/50 transition">
+              <span>Explore Myth-Busting Q&amp;A</span>
+            </a>
+          </div>
+
+          <!-- Social & Channel Quick Bar -->
+          <div class="pt-3 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-ink-700">
+            <span class="font-medium text-ink-900 mr-1">Channels:</span>
+            <a href="https://instagram.com/melina.in.medicine" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-cream-200 hover:border-sage-600 font-medium text-ink-900 transition">
+              Instagram (@melina.in.medicine)
+            </a>
+            <a href="https://www.tiktok.com/@melina.in.medicine" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-cream-200 hover:border-sage-600 font-medium text-ink-900 transition">
+              TikTok
+            </a>
+            <a href="https://linktr.ee/dr.melina" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-cream-200 hover:border-sage-600 font-medium text-ink-900 transition">
+              Linktree
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Editorial Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-soft space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-sage-800 text-cream-50 flex flex-col items-center justify-center shrink-0">
+                <span class="font-editorial font-bold text-2xl leading-none">MM</span>
+                <span class="text-[10px] tracking-widest uppercase text-sage-200 mt-1">MD, MPH</span>
+              </div>
+              <div>
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-ink-900">Melina Manolas</h2>
+                <p class="text-xs sm:text-sm text-sage-700 font-medium">Endocrinology • MASLD Advocacy • Public Health</p>
+                <p class="text-xs text-ink-500 mt-0.5">New York City • English &amp; Español</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 text-sm text-ink-700 leading-relaxed">
+              Dedicated to separating evidence-based endocrine and metabolic science from online wellness hype, while advancing bilingual liver education across communities.
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-100">
+                <span class="block text-xs font-semibold text-sage-800">Academic Role</span>
+                <span class="block text-sm font-bold text-ink-900 mt-0.5">NYC Asst. Professor</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-100">
+                <span class="block text-xs font-semibold text-sage-800">Direct Contact</span>
+                <button type="button" onclick="copyContactEmail()" class="block text-xs sm:text-sm font-bold text-sage-700 hover:underline text-left mt-0.5 truncate" title="Click to copy email">
+                  doctor.melina.md@gmail.com
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Clinical Focus Cards Section -->
+  <section id="focus" class="py-16 sm:py-24 bg-white border-y border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 space-y-2.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Clinical &amp; Educational Pillars</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink-900">
+          Interactive Focus Areas
+        </h2>
+        <p class="text-sm sm:text-base text-ink-700">
+          Select a focus card below to switch the detailed overview and key speaking topics.
+        </p>
+      </div>
+
+      <!-- 3 Selectable Focus Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <button type="button" id="pillar-btn-endocrinology" onclick="selectFocusPillar('endocrinology')" class="pillar-card active-pillar-card text-left p-6 rounded-3xl border border-cream-200 bg-cream-50/60 transition">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">01 • Hormones</span>
+          <h3 class="font-editorial text-xl font-bold text-ink-900 mb-2">Endocrinology</h3>
+          <p class="text-sm text-ink-700 leading-relaxed">
+            Thyroid, insulin, and endocrine signaling explained clearly—without viral “hormone balance” myths.
+          </p>
+        </button>
+
+        <button type="button" id="pillar-btn-masld" onclick="selectFocusPillar('masld')" class="pillar-card text-left p-6 rounded-3xl border border-cream-200 bg-cream-50/60 hover:border-sage-200 transition">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">02 • Liver Health</span>
+          <h3 class="font-editorial text-xl font-bold text-ink-900 mb-2">MASLD / Fatty Liver</h3>
+          <p class="text-sm text-ink-700 leading-relaxed">
+            Metabolic dysfunction-associated steatotic liver disease, fibrosis stages, and early metabolic prevention.
+          </p>
+        </button>
+
+        <button type="button" id="pillar-btn-outreach" onclick="selectFocusPillar('outreach')" class="pillar-card text-left p-6 rounded-3xl border border-cream-200 bg-cream-50/60 hover:border-sage-200 transition">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">03 • MD, MPH</span>
+          <h3 class="font-editorial text-xl font-bold text-ink-900 mb-2">Bilingual &amp; Academic Outreach</h3>
+          <p class="text-sm text-ink-700 leading-relaxed">
+            NYC academic teaching, digital health literacy, and bilingual English &amp; Spanish community health talks.
+          </p>
+        </button>
+      </div>
+
+      <!-- Dynamic Detail Switcher Panel -->
+      <div id="focus-detail-panel" class="rounded-3xl bg-cream-50 border border-cream-200 p-6 sm:p-8 shadow-card">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <span id="focus-badge" class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">
+              Endocrinology &amp; Metabolic Science
+            </span>
+            <h3 id="focus-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ink-900">
+              Evidence-Based Hormone Education Over Hype
+            </h3>
+            <p id="focus-summary" class="text-sm sm:text-base text-ink-700 leading-relaxed">
+              Social media often reduces complex endocrine physiology to oversimplified labels or unproven supplements. Dr. Manolas helps patients and audiences understand how hormones actually interact with metabolism, when clinical evaluation matters, and how to ask focused questions during medical visits.
+            </p>
+          </div>
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-cream-200 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-800">Key Topics &amp; Talking Points</h4>
+            <ul id="focus-bullets" class="space-y-2 text-sm text-ink-700">
+              <li class="flex items-start gap-2">
+                <span class="text-sage-600 font-bold">•</span>
+                <span>Separating validated endocrine labs from wellness marketing</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sage-600 font-bold">•</span>
+                <span>Insulin resistance, thyroid health, and metabolic context</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sage-600 font-bold">•</span>
+                <span>Preparing productive conversations with your care team</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bilingual & Media Outreach Section -->
+  <section id="outreach" class="py-16 sm:py-24 bg-sage-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-200">
+          Public Health &amp; Media Presence
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">
+          Bilingual Outreach &amp; Educational Media
+        </h2>
+        <p class="text-sm sm:text-base text-sage-100 leading-relaxed">
+          Combining clinical endocrinology with an MPH perspective to reach English- and Spanish-speaking communities, healthcare learners, and media audiences.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-sage-800/80 border border-sage-700 p-6 space-y-3">
+          <span class="inline-block text-xs font-semibold text-sage-200">Bilingual Health Sessions</span>
+          <h3 class="font-editorial text-xl font-bold text-white">English &amp; Spanish Community Education</h3>
+          <p class="text-sm text-sage-100 leading-relaxed">
+            Accessible talks—including metabolic fatty liver awareness sessions—designed to bridge language and health literacy gaps for diverse communities.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-sage-800/80 border border-sage-700 p-6 space-y-3">
+          <span class="inline-block text-xs font-semibold text-sage-200">Short-Form Science</span>
+          <h3 class="font-editorial text-xl font-bold text-white">Social Media Myth-Busting</h3>
+          <p class="text-sm text-sage-100 leading-relaxed">
+            Visual explanations and Q&amp;As on Instagram and TikTok clarifying MASLD progression, endocrine basics, and common health misconceptions.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-sage-800/80 border border-sage-700 p-6 space-y-3">
+          <span class="inline-block text-xs font-semibold text-sage-200">Academic &amp; Press</span>
+          <h3 class="font-editorial text-xl font-bold text-white">Panels, Podcasts &amp; Collaborations</h3>
+          <p class="text-sm text-sage-100 leading-relaxed">
+            Available for educational panels, medical interviews, podcast appearances, and mission-aligned partnerships grounded in clinical evidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Q&A Myth-Busting Section -->
+  <section id="qa" class="py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Evidence Over Myths</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink-900">
+          Myth-Busting Q&amp;A
+        </h2>
+        <p class="text-sm sm:text-base text-ink-700">
+          Filter common questions by topic and expand each card to read clear, educational context.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+        <button type="button" onclick="filterQA('all')" data-filter="all" class="qa-filter-btn active-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-cream-200 transition">
+          All Topics
+        </button>
+        <button type="button" onclick="filterQA('masld')" data-filter="masld" class="qa-filter-btn bg-white text-ink-900 hover:bg-sage-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-cream-200 transition">
+          MASLD &amp; Liver
+        </button>
+        <button type="button" onclick="filterQA('hormones')" data-filter="hormones" class="qa-filter-btn bg-white text-ink-900 hover:bg-sage-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-cream-200 transition">
+          Hormone Myths
+        </button>
+        <button type="button" onclick="filterQA('bilingual')" data-filter="bilingual" class="qa-filter-btn bg-white text-ink-900 hover:bg-sage-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-cream-200 transition">
+          Bilingual &amp; Care
+        </button>
+      </div>
+
+      <!-- Q&A Accordion Cards -->
+      <div class="space-y-4">
+        <div data-qa-topic="masld" class="qa-card bg-white rounded-2xl border border-cream-200 shadow-card overflow-hidden">
+          <button type="button" onclick="toggleQAItem(this)" class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-cream-50/70 transition">
+            <span class="font-semibold text-sm sm:text-base text-ink-900">
+              Myth vs. Fact: “Fatty liver only happens to people who drink heavily or feel sick right away.”
+            </span>
+            <svg class="qa-chevron w-5 h-5 text-sage-700 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="qa-answer hidden px-6 pb-5 pt-3 border-t border-cream-100 text-sm text-ink-700 leading-relaxed">
+            <strong>Myth.</strong> Metabolic dysfunction-associated steatotic liver disease (MASLD) is closely tied to metabolic factors like insulin resistance, elevated blood sugar, and lipid changes—and often causes no noticeable symptoms in its earlier stages. Understanding progression helps prioritize early metabolic evaluation with a clinician.
+          </div>
+        </div>
+
+        <div data-qa-topic="hormones" class="qa-card bg-white rounded-2xl border border-cream-200 shadow-card overflow-hidden">
+          <button type="button" onclick="toggleQAItem(this)" class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-cream-50/70 transition">
+            <span class="font-semibold text-sm sm:text-base text-ink-900">
+              Myth vs. Fact: “A quick detox tea or supplement stack can reset my hormones overnight.”
+            </span>
+            <svg class="qa-chevron w-5 h-5 text-sage-700 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="qa-answer hidden px-6 pb-5 pt-3 border-t border-cream-100 text-sm text-ink-700 leading-relaxed">
+            <strong>Myth.</strong> Endocrine regulation involves tightly controlled feedback loops across multiple organs, not quick-fix “detoxes.” Unregulated supplements can even carry unnecessary risks. Evidence-based care starts with proper history, targeted evaluation, and sustainable foundational habits.
+          </div>
+        </div>
+
+        <div data-qa-topic="bilingual" class="qa-card bg-white rounded-2xl border border-cream-200 shadow-card overflow-hidden">
+          <button type="button" onclick="toggleQAItem(this)" class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-cream-50/70 transition">
+            <span class="font-semibold text-sm sm:text-base text-ink-900">
+              Why does bilingual health communication matter for metabolic and liver conditions?
+            </span>
+            <svg class="qa-chevron w-5 h-5 text-sage-700 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="qa-answer hidden px-6 pb-5 pt-3 border-t border-cream-100 text-sm text-ink-700 leading-relaxed">
+            Sharing medical concepts in a person’s preferred language—English or Spanish—reduces barriers, builds trust, and helps families understand prevention, screening, and day-to-day care without jargon getting in the way.
+          </div>
+        </div>
+      </div>
+
+      <!-- Educational Disclaimer -->
+      <p class="mt-6 text-xs text-ink-500 bg-cream-100 border border-cream-200 rounded-2xl p-4 leading-relaxed">
+        <strong>Educational Notice:</strong> This website provides general medical education and public health information only; it is not medical advice and does not establish a physician-patient relationship.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Speaking & Media Inquiry Form (Generates mailto Link) -->
+  <section id="inquiries" class="py-16 sm:py-24 bg-white border-t border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left Contact Details -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Speaking &amp; Media</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink-900">
+            Start a Conversation
+          </h2>
+          <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
+            For speaking invitations, bilingual community sessions, podcast or press requests, and educational collaborations, fill out the form to generate a ready-to-send email to Dr. Melina.
+          </p>
+
+          <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="block text-xs font-semibold text-sage-800">Direct Email</span>
+              <a href="mailto:doctor.melina.md@gmail.com" class="block text-sm font-bold text-ink-900 truncate hover:text-sage-700">
+                doctor.melina.md@gmail.com
+              </a>
+            </div>
+            <button type="button" onclick="copyContactEmail()" class="px-3.5 py-2 rounded-xl bg-sage-600 text-white text-xs font-semibold hover:bg-sage-700 transition shrink-0">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Mailto Inquiry Generator Form -->
+        <div class="lg:col-span-7">
+          <form id="mailto-inquiry-form" onsubmit="generateMailtoInquiry(event)" class="bg-cream-50 rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-card space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-name" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                  Your Name *
+                </label>
+                <input type="text" id="inq-name" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-sage-600" />
+              </div>
+              <div>
+                <label for="inq-org" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                  Organization / Media Outlet
+                </label>
+                <input type="text" id="inq-org" placeholder="Health Podcast / Medical Forum" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-sage-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-category" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                  Inquiry Type *
+                </label>
+                <select id="inq-category" required class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-sage-600">
+                  <option value="Speaking Engagement">Speaking Engagement</option>
+                  <option value="Media / Press / Podcast">Media / Press / Podcast</option>
+                  <option value="Bilingual Health Outreach">Bilingual Health Outreach</option>
+                  <option value="Educational Collaboration">Educational Collaboration</option>
+                </select>
+              </div>
+              <div>
+                <label for="inq-language" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                  Preferred Language
+                </label>
+                <select id="inq-language" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-sage-600">
+                  <option value="English">English</option>
+                  <option value="Español (Spanish)">Español (Spanish)</option>
+                  <option value="Bilingual (English & Spanish)">Bilingual (English &amp; Spanish)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="inq-details" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                Event / Interview Details *
+              </label>
+              <textarea id="inq-details" rows="4" required placeholder="Share dates, format (NYC in-person or virtual), audience, and topics such as endocrinology or MASLD..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-sage-600"></textarea>
+            </div>
+
+            <!-- Live Generated Mailto Link Preview -->
+            <div class="p-3.5 rounded-2xl bg-white border border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <span class="text-ink-500 font-medium">Generated Mailto Link:</span>
+              <a id="generated-mailto-link" href="mailto:doctor.melina.md@gmail.com" class="font-semibold text-sage-700 hover:underline truncate">
+                mailto:doctor.melina.md@gmail.com
+              </a>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row gap-3">
+              <button type="submit" class="px-6 py-3.5 rounded-2xl bg-sage-600 text-white text-sm font-semibold hover:bg-sage-700 transition shadow-soft">
+                Generate &amp; Open Mailto Email
+              </button>
+              <button type="button" onclick="copyMailtoAddress()" class="px-5 py-3.5 rounded-2xl bg-white text-ink-900 border border-cream-200 text-sm font-semibold hover:bg-sage-50 transition">
+                Copy Email Address
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-cream-100 border-t border-cream-200 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-ink-700">
+      <div>
+        <span class="font-editorial font-bold text-base text-ink-900">Melina Manolas, MD, MPH</span>
+        <span class="block sm:inline sm:ml-2 text-ink-500">Board-Certified Endocrinologist • NYC • @melina.in.medicine</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <a href="https://instagram.com/melina.in.medicine" target="_blank" rel="noopener noreferrer" class="hover:text-sage-700 transition">Instagram</a>
+        <a href="https://www.tiktok.com/@melina.in.medicine" target="_blank" rel="noopener noreferrer" class="hover:text-sage-700 transition">TikTok</a>
+        <a href="https://linktr.ee/dr.melina" target="_blank" rel="noopener noreferrer" class="hover:text-sage-700 transition">Linktree</a>
+        <a href="mailto:doctor.melina.md@gmail.com" class="hover:text-sage-700 transition">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const iconHamburger = document.getElementById('icon-hamburger');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileDrawer.classList.contains('hidden');
+      mobileDrawer.classList.toggle('hidden', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      iconHamburger.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        iconHamburger.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      textEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      requestAnimationFrame(() => {
+        banner.classList.remove('opacity-0', 'translate-y-3');
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3');
+        setTimeout(() => banner.classList.add('hidden'), 250);
+      }, 3200);
+    }
+
+    // Clipboard copy helper with iframe-safe fallback
+    function copyToClipboard(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to copy automatically. Please copy manually.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function copyContactEmail() {
+      copyToClipboard('doctor.melina.md@gmail.com', 'Copied doctor.melina.md@gmail.com');
+    }
+
+    function copyMailtoAddress() {
+      const href = document.getElementById('generated-mailto-link').getAttribute('href');
+      copyToClipboard(href, 'Copied mailto link to clipboard');
+    }
+
+    // Interactive Clinical Focus Detail Switcher
+    const focusPillarsData = {
+      endocrinology: {
+        buttonId: 'pillar-btn-endocrinology',
+        badge: 'Endocrinology & Metabolic Science',
+        title: 'Evidence-Based Hormone Education Over Hype',
+        summary:
+          'Social media often reduces complex endocrine physiology to oversimplified labels or unproven supplements. Dr. Manolas helps patients and audiences understand how hormones actually interact with metabolism, when clinical evaluation matters, and how to ask focused questions during medical visits.',
+        bullets: [
+          'Separating validated endocrine labs from wellness marketing',
+          'Insulin resistance, thyroid health, and metabolic context',
+          'Preparing productive conversations with your care team'
+        ]
+      },
+      masld: {
+        buttonId: 'pillar-btn-masld',
+        badge: 'MASLD & Liver Health Education',
+        title: 'Understanding Metabolic Fatty Liver & Progression',
+        summary:
+          'Metabolic dysfunction-associated steatotic liver disease (MASLD) intersects closely with metabolic health. Dr. Manolas breaks down liver stages clearly so patients and communities understand why early metabolic awareness and preventive care matter.',
+        bullets: [
+          'How metabolic factors relate to steatosis and liver fibrosis',
+          'Why early stages often lack obvious day-to-day symptoms',
+          'Practical, sustainable habits supporting liver and metabolic health'
+        ]
+      },
+      outreach: {
+        buttonId: 'pillar-btn-outreach',
+        badge: 'NYC Academic & Bilingual Public Health',
+        title: 'Bilingual Outreach & Academic Health Communication',
+        summary:
+          'Drawing on her roles as an assistant professor in New York City and public health educator (MPH), Dr. Manolas leads accessible health sessions in English and Spanish to make trustworthy medical guidance easier to find and apply.',
+        bullets: [
+          'Bilingual English & Spanish community health workshops',
+          'Combating online health misinformation with clarity and empathy',
+          'Academic teaching, speaking panels, and public health advocacy'
+        ]
+      }
+    };
+
+    function selectFocusPillar(key) {
+      const selected = focusPillarsData[key];
+      if (!selected) return;
+
+      document.querySelectorAll('.pillar-card').forEach((card) => {
+        card.classList.remove('active-pillar-card');
+      });
+      document.getElementById(selected.buttonId).classList.add('active-pillar-card');
+
+      document.getElementById('focus-badge').textContent = selected.badge;
+      document.getElementById('focus-title').textContent = selected.title;
+      document.getElementById('focus-summary').textContent = selected.summary;
+
+      const bulletsContainer = document.getElementById('focus-bullets');
+      bulletsContainer.innerHTML = selected.bullets
+        .map(
+          (item) => `
+            <li class="flex items-start gap-2">
+              <span class="text-sage-600 font-bold">•</span>
+              <span>${item}</span>
+            </li>
+          `
+        )
+        .join('');
+    }
+
+    // Filterable Q&A Section
+    function filterQA(topic) {
+      document.querySelectorAll('.qa-filter-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-filter') === topic;
+        btn.classList.toggle('active-filter-btn', isMatch);
+        btn.classList.toggle('bg-white', !isMatch);
+        btn.classList.toggle('text-ink-900', !isMatch);
+      });
+
+      document.querySelectorAll('.qa-card').forEach((card) => {
+        const cardTopic = card.getAttribute('data-qa-topic');
+        const shouldShow = topic === 'all' || cardTopic === topic;
+        card.classList.toggle('hidden', !shouldShow);
+      });
+    }
+
+    function toggleQAItem(triggerBtn) {
+      const answer = triggerBtn.nextElementSibling;
+      const chevron = triggerBtn.querySelector('.qa-chevron');
+      const willOpen = answer.classList.contains('hidden');
+      answer.classList.toggle('hidden', !willOpen);
+      chevron.classList.toggle('rotate-180', willOpen);
+    }
+
+    // Generate Mailto Inquiry Link
+    function buildMailtoHref() {
+      const name = document.getElementById('inq-name').value.trim();
+      const org = document.getElementById('inq-org').value.trim();
+      const category = document.getElementById('inq-category').value;
+      const language = document.getElementById('inq-language').value;
+      const details = document.getElementById('inq-details').value.trim();
+
+      const subject = `[${category}] Inquiry for Dr. Melina Manolas${name ? ` — ${name}` : ''}`;
+      const bodyLines = [
+        'Hello Dr. Melina Manolas,',
+        '',
+        `Name: ${name || 'N/A'}`,
+        `Organization / Outlet: ${org || 'N/A'}`,
+        `Inquiry Type: ${category}`,
+        `Preferred Language: ${language}`,
+        '',
+        'Details:',
+        details || 'N/A'
+      ];
+
+      return `mailto:doctor.melina.md@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    }
+
+    function refreshMailtoPreview() {
+      const href = buildMailtoHref();
+      const linkEl = document.getElementById('generated-mailto-link');
+      linkEl.setAttribute('href', href);
+      linkEl.textContent = href.length > 68 ? `${href.slice(0, 65)}...` : href;
+    }
+
+    ['inq-name', 'inq-org', 'inq-category', 'inq-language', 'inq-details'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', refreshMailtoPreview);
+      el.addEventListener('change', refreshMailtoPreview);
+    });
+
+    function generateMailtoInquiry(event) {
+      event.preventDefault();
+      const mailtoHref = buildMailtoHref();
+      const linkEl = document.getElementById('generated-mailto-link');
+      linkEl.setAttribute('href', mailtoHref);
+      linkEl.textContent = mailtoHref.length > 68 ? `${mailtoHref.slice(0, 65)}...` : mailtoHref;
+
+      window.location.href = mailtoHref;
+      showToast('Mailto inquiry link generated and opened.');
+    }
+  </script>
+</body>
+</html>
